@@ -1,0 +1,208 @@
+
+
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Luck Escaping</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+#game {
+    width: 100%;
+    padding: 20px;
+}
+
+h2 {
+    font-size: 22px;
+}
+
+button {
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 14px 40px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+#trick {
+    display: none;
+    padding: 20px;
+}
+
+#exitButton {
+    display: none;
+    position: fixed;
+    z-index: 5;
+}
+
+#love {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #ffe0ec, #e9d5ff);
+    color: #a52c68;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: appear 1.5s ease;
+}
+
+#love h1 {
+    font-size: 32px;
+}
+
+.message {
+    color: #713c59;
+    font-size: 19px;
+    line-height: 1.9;
+}
+
+.kiss {
+    font-size: 45px;
+}
+
+.heart {
+    font-size: 25px;
+    margin: 15px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="game">
+
+    <div id="start">
+        <h2>To exit from the game, click here.</h2>
+        <button onclick="firstClick()">EXIT</button>
+    </div>
+
+    <div id="trick">
+        <h2>HAHAHA! I FOOLED YOU! 😈</h2>
+        <p>THERE IS NO EXIT.</p>
+        <p>Try again if you dare!!</p>
+        <p>Anne kond kayyullaa nthayalum😼</p>
+    </div>
+
+</div>
+
+<button id="exitButton" onclick="escapeButton()">
+    EXIT
+</button>
+
+<div id="love">
+
+    <div class="heart">♡ ♥ ♡</div>
+
+    <h1>I LOVE YOU SO MUCH</h1>
+
+    <div class="kiss">MWAHHH! 💋</div>
+
+    <div class="message">
+        You are my favourite person🌟💕<br>
+        And You are my favourite human!!🥹<br><br>
+
+        I love you more than words can explainn<br>
+        And I don't want to lose you😭😭🧿🧿<br><br>
+        (AREYUM KANN THATTANDE NIKKATTE AMENN!!🧿😔🙏)<br><br>
+
+        And lastI hope we keep choosing each other,<br>
+        EVERY SINGLE DAYHHH😭💋 
+    </div>
+
+    <h2>∞ FOREVER & ALWAYS ∞</h2>
+
+    <div class="heart">♡ ✧ ♡ ✧ ♡</div>
+
+    <p>Made with love, just for you JOOOOO🥹💗</p>
+
+</div>
+
+<script>
+
+let clicks = 0;
+
+function firstClick() {
+
+    document.getElementById("start").style.display = "none";
+
+    document.getElementById("trick").style.display = "block";
+
+    setTimeout(() => {
+
+        const button = document.getElementById("exitButton");
+
+        button.style.display = "block";
+
+        moveButton();
+
+    }, 3500);
+}
+
+function moveButton() {
+
+    const button = document.getElementById("exitButton");
+
+    const maxX = window.innerWidth - button.offsetWidth - 15;
+    const maxY = window.innerHeight - button.offsetHeight - 15;
+
+    const x = Math.max(15, Math.random() * maxX);
+    const y = Math.max(15, Math.random() * maxY);
+
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+}
+
+function escapeButton() {
+
+    clicks++;
+
+    if (clicks >= 5) {
+
+        document.getElementById("game").style.display = "none";
+
+        document.getElementById("exitButton").style.display = "none";
+
+        document.getElementById("love").style.display = "flex";
+
+    } else {
+
+        moveButton();
+
+    }
+}
+
+</script>
+
+</body>
+</html>
